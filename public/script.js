@@ -28,7 +28,7 @@ function addMessageToUI(role, text, id = '') {
   if (id) {
     messageDiv.id = id;
   }
-  messageDiv.textContent = text;
+  messageDiv.innerHTML = "<div class='message bot'>" + text + "</div>";
   chatBox.appendChild(messageDiv);
   
   // Auto-scroll to bottom
@@ -45,7 +45,7 @@ function addMessageToUI(role, text, id = '') {
 function updateMessage(messageId, newText) {
   const messageElement = document.getElementById(messageId);
   if (messageElement) {
-    messageElement.textContent = newText;
+    messageElement.innerHTML = "<div class='message bot'>" + newText + "</div>";
     // Auto-scroll to bottom
     chatBox.scrollTop = chatBox.scrollHeight;
   }

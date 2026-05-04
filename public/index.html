@@ -3,18 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Travel Agent Assistant</title>
+  <title>Coop Assistant - Smart Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
   <div class="container">
-    <h1>Travel Agent Assistant</h1>
-    <div id="chat-box" class="chat-box"></div>
-    <form id="chat-form">
-      <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required />
-      <button type="submit">Send</button>
+    <header class="chat-header">
+      <div class="status-indicator"></div>
+      <div class="header-info">
+        <h1>Coop Assistant</h1>
+        <p>Online | Siap membantu Anda</p>
+      </div>
+    </header>
+
+    <div id="chat-box" class="chat-box">
+      <div class="message bot">Halo! Ada yang bisa saya bantu mengenai produk Koperasi hari ini?</div>
+    </div>
+
+    <form id="chat-form" class="input-area">
+      <input type="text" id="user-input" placeholder="Tanyakan sesuatu..." autocomplete="off" required />
+      <button type="submit" id="send-btn">
+        <i data-lucide="send-horizontal"></i>
+      </button>
     </form>
   </div>
+
   <script src="script.js"></script>
+  <script>
+    // Inisialisasi ikon
+    lucide.createIcons();
+  </script>
 </body>
 </html>

@@ -1,77 +1,158 @@
+/* Variabel Warna agar mudah diatur */
+:root {
+  --primary-green: #2ecc71;
+  --light-green: #e8f8f0;
+  --dark-green: #27ae60;
+  --bg-color: #f4f7f6;
+  --text-dark: #2c3e50;
+  --white: #ffffff;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f2f5;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
   margin: 0;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
 }
 
 .container {
-  max-width: 600px;
-  margin: 40px auto;
-  background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.chat-box {
-  height: 400px;
-  overflow-y: auto;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background-color: #fafafa;
-  margin-bottom: 10px;
-}
-
-.message {
-  margin: 8px 0;
-  padding: 8px 12px;
+  width: 100%;
+  max-width: 450px; /* Ukuran chatbot mobile-friendly */
+  height: 80vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
   border-radius: 20px;
-  max-width: 80%;
-  display: inline-block;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Header Styling */
+.chat-header {
+  padding: 20px;
+  background: var(--white);
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  background-color: var(--primary-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+
+.header-info h1 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--text-dark);
+}
+
+.header-info p {
+  font-size: 0.75rem;
+  margin: 0;
+  color: #888;
+}
+
+/* Chat Box Styling */
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-image: radial-gradient(#e5e7eb 0.5px, transparent 0.5px); /* Pola dot halus */
+  background-size: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Scrollbar Customization */
+.chat-box::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+/* Message Bubbles */
+.message {
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .message.user {
-  background-color: #d1e7ff;
-  float: right;
-  text-align: right;
+  background-color: var(--primary-green);
+  color: white;
+  align-self: flex-end;
+  border-radius: 18px 18px 2px 18px;
 }
 
 .message.bot {
-  background-color: #dff6dd;
-  float: left;
-  text-align: left;
+  background-color: var(--light-green);
+  color: var(--text-dark);
+  align-self: flex-start;
+  border-radius: 18px 18px 18px 2px;
+  border: 1px solid rgba(46, 204, 113, 0.1);
 }
 
-form {
+/* Input Area */
+.input-area {
+  padding: 15px 20px;
+  background: var(--white);
+  border-top: 1px solid #eee;
   display: flex;
   gap: 10px;
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 10px;
-  border-radius: 20px;
-  border: 1px solid #ccc;
-  font-size: 16px;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: 1px solid #e0e0e0;
+  outline: none;
+  font-size: 0.9rem;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary-green);
 }
 
 button {
-  padding: 10px 20px;
-  border: none;
-  background-color: #0d6efd;
+  background-color: var(--primary-green);
   color: white;
-  border-radius: 20px;
-  font-size: 16px;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
 }
 
 button:hover {
-  background-color: #0b5ed7;
+  background-color: var(--dark-green);
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
 }
